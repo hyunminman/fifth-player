@@ -1,5 +1,5 @@
 {
-  "origin": "public",
+  "origin": "hybrid",
   "weeks": [
     {
       "date": "2026-11-22",
@@ -95,9 +95,21 @@
       ]
     }
   ],
-  "extras": {
-    "core": "구글 AI 개요",
-    "pico": "네이버 AI탭",
-    "repo": "Claude"
+  "mentions": {
+    "bg3": 1,
+    "cook": 5,
+    "core": 1,
+    "farm": 1,
+    "helldivers": 3,
+    "lethal": 6,
+    "pal": 3,
+    "peak": 2,
+    "pico": 1,
+    "portal": 1,
+    "repo": 1,
+    "rock": 3,
+    "split": 2,
+    "takes": 3,
+    "valheim": 2
   }
 }

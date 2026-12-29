@@ -31,7 +31,7 @@ SITE_URL 환경 변수에 배포할 HTTPS 기본 주소를 설정한 뒤 빌드�
 
 출처 [GenRank.com](https://www.genrank.com/ko-kr/q/gaming-pc-best-general-2) · [API 문서](https://www.genrank.com/data/api)
 
-이 버전은 2026-11-22부터 2026-12-27까지의 공개 순위를 대조해 둔 snapshot.json을 사용한다. API 인증 호출은 미검증 상태다. test_build.py는 모의 응답을 쓴다. 실제 제출 전 인증 연동과 새 데이터의 게임별 정원을 확인해야 한다.
+이 버전은 2026-11-22부터 2026-12-27까지의 공개 순위를 대조해 둔 snapshot.json을 사용한다. 2026년 12월 29일 GitHub Actions 실행 52438044796에서 GenRank API 인증 조회와 전체 테스트가 통과했다. API의 6주 기록이 모델별 기록이어서 공개 통합 순위를 유지했다. 같은 주의 results에서 집계한 게임 15개에 대한 중복 없는 모델 언급 수를 snapshot.json에 반영했다. 다른 후보는 통합 순위 밖에 있는 게임도 포함한다. test_build.py 자체는 모의 응답을 쓴다. Actions에서 Verify game recommendations를 수동 실행해 갱신 결과를 확인할 수 있다. 검증 작업은 읽기 전용이어서 갱신 결과를 저장소에 자동으로 커밋하지 않는다.
 
 빌드 환경에 GENRANK_API_KEY를 비밀 변수로 설정하고 다음을 실행한다. 키는 HTML, 저장소 또는 로그에 넣지 않는다.
 

@@ -4,7 +4,7 @@ const code=page.split('<script>')[1].split('</script>')[0].split('function init(
 eval(code+`
 const fixture=JSON.parse(fs.readFileSync("snapshot.json","utf8"));
 if(DATA.week==='2026-12-27'){
- if(fixture.origin==='public'){
+ if(fixture.origin==='public'||fixture.origin==='hybrid'){
   assert.deepEqual(can(5),['farm','valheim']);
   assert.deepEqual(options(5).slice(2).sort(),['core','pico','repo']);
   assert.equal(new Set(pool()).size,15);
