@@ -6,7 +6,16 @@ const fixture=JSON.parse(fs.readFileSync("snapshot.json","utf8"));
 if(DATA.week==='2026-12-27'){
  if(fixture.origin==='public'||fixture.origin==='hybrid'){
   assert.deepEqual(can(5),['farm','valheim']);
-  assert.deepEqual(options(5).slice(2).sort(),['core','pico','repo']);
+  assert.deepEqual(options(5).filter(k=>!top10.includes(k)).sort(),['core','pico','repo']);
+  if(fixture.mentions?.lethal===6 && fixture.mentions?.valheim===2 && fixture.mentions?.farm===1){
+   assert.equal(options(4)[0],'lethal');
+   assert.equal(options(5)[0],'valheim');
+   const old=DATA.hits;
+   assert.deepEqual([4,5].map(t=>modelView(t,range(t)).now),[29,6]);
+   DATA.hits={};assert.equal(options(5)[0],'farm');
+   DATA.hits={...old,farm:4};assert.equal(options(5)[0],'farm');
+   DATA.hits=old;
+  }
   assert.equal(new Set(pool()).size,15);
   n=5;mode=true;own=Object.fromEntries(range(5).map(id=>[id,['pico']]));
   assert.equal(options(5)[0],'pico');
@@ -16,6 +25,15 @@ if(DATA.week==='2026-12-27'){
  for(const w of fixture.weeks)for(const size of [4,5])
   assert.equal(w.rows.slice(0,10).filter(k=>G[k].cap>=size).length,size===4?7:2);
 }
+assert.equal(meetingTime(new Date(2026,11,31,23,50),47),'내일 00:37');
+assert.equal(meetingTime(new Date(2026,11,29,20,0),47),'20:47');
+assert.equal(staggered([1,2],1,'farm',{},true,['farm']),null);
+assert.equal(staggered(range(5),5,'lethal',{},true,['farm']),null);
+assert.equal(staggered(range(5),5,'farm',{},true,['farm']).total,5);
+const sample={1:['lethal'],2:['lethal'],3:['lethal'],4:['lethal']};
+assert.equal(staggered(range(5),5,'farm',sample,true,['lethal']).total,5);
+assert.equal(staggered(range(5),4,'farm',sample,true,['lethal']).total,6);
+assert.equal(staggered(range(3),3,'farm',{1:['takes']},true,['takes']).total,3);
 assert.equal(need('takes',[1,2],{2:['takes']}),0);
 assert.equal(need('takes',[1,2],{}),1);
 assert.equal(pairPlan(range(3),'',{},R),null);
@@ -53,4 +71,29 @@ for(let t=4;t<=10;t++)for(const lock of ['',R[0],R[1]])for(const owner of [a,b,{
  tests++;
 }
 console.log('OK:',tests,'split comparisons, capacity and pass checks');
+`);
+eval(code+`
+let cases=0;
+for(let t=3;t<=10;t++){
+ const players=range(t);
+ for(const late of players){
+  const early=players.filter(i=>i!==late);
+  const owned=Object.fromEntries(players.map(i=>[i,pool().filter((_,j)=>(i*5+j*3+t)%7<3)]));
+  for(const end of options(t)){
+   const p=staggered(players,late,end,owned,true);
+   assert(!p.early.includes(late)&&p.early.length===t-1);
+   const expected=Math.min(...pool().filter(k=>G[k].cap>=t-1).map(k=>{
+    const licenses=new Set();
+    for(const [game,ids] of [[k,early],[end,players]]){
+     if(G[game].full){
+      if(!ids.some(i=>owned[i].includes(game)))licenses.add(game);
+     }else for(const i of ids)if(!owned[i].includes(game))licenses.add(game+'-'+i);
+    }
+    return licenses.size;
+   }));
+   assert.equal(p.total,expected);cases++;
+  }
+ }
+}
+console.log('OK:',cases,'arrival plans compared against license sets');
 `);

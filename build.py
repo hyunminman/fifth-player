@@ -50,7 +50,7 @@ def unpack(history,results,baseline=None):
  # Additional candidates: count distinct successful models which mention a game that week.
  seen={}
  for response in results['responses']:
-  if response['status']!='ok' or response.get('week_start',results['week_start'])!=results['week_start']:continue
+  if not response.get('model_id') or response['status']!='ok' or response.get('week_start',results['week_start'])!=results['week_start']:continue
   for e in response['entities']:
    k=LOOK.get(norm(e['name']))
    if k:seen.setdefault(k,set()).add(response['model_id'])
@@ -65,6 +65,8 @@ def validate(data):
   if dt.weekday()!=6 or (last and dt-last!=timedelta(days=7)):raise ValueError('week gap')
   if len(set(rows))!=len(rows) or not 10<=len(rows)<=13 or not set(rows)<=set(CAT):raise ValueError('invalid game list')
   last=dt
+ if data.get('origin') in ('hybrid','api') and not data.get('mentions'):raise ValueError('empty mentions')
+ if 'mentions' in data and (not isinstance(data['mentions'],dict) or any(k not in CAT or type(v)!=int or v<1 or v>6 for k,v in data['mentions'].items())):raise ValueError('bad counts')
  return data
 def refresh(old,key,force=False):
  today=datetime.now(timezone(timedelta(hours=9))).date()
@@ -88,7 +90,7 @@ def write(data,status='',dest=OUT):
  pairs=[tuple(len(valid(w['rows'],x)) for x in (4,5)) for w in weeks]
  counts=pairs[-1]; stat=sum(x==counts for x in pairs)
  table=''.join('<tr><td>'+w['date'][5:].replace('-','.')+'</td><td>'+str(a)+'</td><td>'+str(b)+'</td><td>'+', '.join(CAT[k]['label'] for k in valid(w['rows'],5))+'</td></tr>'for w,(a,b) in zip(weeks,pairs))
- js=json.dumps(dict(games=CAT,rows=rows,week=day,hits=data.get('mentions',{}),extras=data.get('extras',{})),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+ js=json.dumps(dict(base=base,games=CAT,rows=rows,week=day,hits=data.get('mentions',{}),extras=data.get('extras',{})),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
  tpl=(ROOT/'template.html').read_text()
  dest.mkdir(parents=True,exist_ok=True)
  for p in dest.glob('*.html'):p.unlink()
@@ -96,11 +98,23 @@ def write(data,status='',dest=OUT):
  src=(ROOT/'app.js').read_text()
  for n in range(2,11):
   picks=valid(rows,n)
-  first=picks[0] if picks else ''
+  universe=list(dict.fromkeys([*rows,*data.get("mentions",{}),*data.get("extras",{})]))
+  live=[k for k in universe if k in CAT and CAT[k]['cap']>=n]
+  first=min(live,key=lambda k:(-data.get('mentions',{}).get(k,0),rows.index(k) if k in rows else 999,k),default='')
   title=('나도 껴도 돼? · '+str(n)+'명이 함께 할 PC 게임')
-  desc=f'{day} 주 친구와 할 PC 게임 상위 10개 중 {n}명이 한 방에 들어가는 게임은 {len(picks)}개. 한 명 더 왔을 때와 보유 게임별 대안을 비교하세요.'
+  desc=f'{day} 주 PC 게임 상위 10개 중 {n}명이 한 방에 들어가는 게임은 {len(picks)}개. '+(f'{CAT[first]["label"]} 등 후보를 비교하고 ' if first else '')+'늦는 친구가 합류할 시간까지 공유하세요.'
   file='index.html' if n==4 else str(n)+'.html'
-  mapping=dict(title=title,desc=desc,N=n,file=file,root=(base+'/' if base else ''),css=(ROOT/'style.css').read_text(),data=js,script=src,source=SOURCE,week=day,origin=origin,alert=html.escape(status),table=table,a=counts[0],b=counts[1],stat=stat,count=len(picks),first=CAT[first]['label'] if first else '전원 가능 후보 없음',list=' · '.join(CAT[k]['label'] for k in picks))
+  counts_api=data.get("mentions",{})
+  fits=sum(v for k,v in counts_api.items() if CAT[k]["cap"]>=n)
+  proof=f'정원을 확인한 게임 {len(counts_api)}개의 모델 언급 {sum(counts_api.values())}건 중 {n}명이 할 수 있는 게임은 {fits}건이에요.' if counts_api else '모델 언급 정보가 없어 공개 순위만 표시해요.'
+  steps=[(len(valid(rows,i))-len(valid(rows,i+1)),i+1) for i in range(2,10)]
+  loss,join=max(steps)
+  cliff=f'{join}명째가 오면 선택지가 {loss}개 줄어요.' if loss else '이번 주에는 인원별 차이가 없어요.'
+  def changes(w):
+   return [len(valid(w['rows'],j))-len(valid(w['rows'],j+1)) for j in range(2,10)]
+  strongest=sum(changes(w)[join-3]==max(changes(w)) and changes(w).count(max(changes(w)))==1 for w in weeks)
+  finding=f'2명부터 10명까지 한 명씩 늘려 봤어요. 최근 6주 중 {strongest}주는 {join-1}명에서 {join}명이 될 때 한 방에 들어갈 게임이 가장 많이 줄었어요.' if strongest else '인원을 바꿔 주간 상위 10개 중 몇 개를 할 수 있는지 확인하세요.'
+  mapping=dict(finding=finding,cliff=cliff,proof=proof,title=title,desc=desc,N=n,file=file,root=(base+'/' if base else ''),css=(ROOT/'style.css').read_text(),data=js,script=src,source=SOURCE,week=day,origin=origin,alert=html.escape(status),table=table,a=counts[0],b=counts[1],stat=stat,count=len(picks),first=CAT[first]['label'] if first else '전원 가능 후보 없음',list=' · '.join(CAT[k]['label'] for k in picks))
   page=re.sub('@@(\\w+)@@',lambda m:str(mapping[m[1]]),tpl)
   (dest/file).write_text(page)
  (dest/'robots.txt').write_text('User-agent: *\nAllow: /\n')

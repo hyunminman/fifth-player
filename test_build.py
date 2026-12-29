@@ -30,6 +30,24 @@ class Test(unittest.TestCase):
    d,msg=m.refresh(self.data,'test',True)
    self.assertIs(d,self.data)
    self.assertTrue(msg)
+ def test_reject_bad_mentions(self):
+  for bad in [{},{'farm':True},{'farm':7},{'missing':1},{'farm':0}]:
+   with self.assertRaises(ValueError):m.validate({**self.data,'origin':'hybrid','mentions':bad})
+ def test_failed_model(self):
+  for response in self.r['responses']:response['status']='failed'
+  with patch.object(m,'get',side_effect=[self.r,self.h]):
+   d,msg=m.refresh(self.data,'fixture',True)
+   self.assertIs(d,self.data)
+   self.assertIn('이전 자료',msg)
+ def test_summary(self):
+  if self.data['weeks'][-1]['date']!='2026-12-27':self.skipTest('week-specific example')
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder)
+   m.write(self.data,dest=root)
+   s=(root/'index.html').read_text()
+   self.assertIn('6주 중 6주는 4명에서 5명이 될 때',s)
+   self.assertIn('5명째가 오면 선택지가 5개 줄어요',s)
+   self.assertIn('출처 GenRank.com',s)
  def test_output(self):
   with tempfile.TemporaryDirectory() as folder,patch.object(m,'get',side_effect=[self.r,self.h]):
    d,msg=m.refresh(self.data,'never-ship-this-token',True)
