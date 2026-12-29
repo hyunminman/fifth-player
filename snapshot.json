@@ -1,0 +1,103 @@
+{
+  "origin": "public",
+  "weeks": [
+    {
+      "date": "2026-11-22",
+      "rows": [
+        "takes",
+        "cook",
+        "farm",
+        "lethal",
+        "rock",
+        "valheim",
+        "split",
+        "helldivers",
+        "pal",
+        "portal"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "rows": [
+        "takes",
+        "cook",
+        "farm",
+        "lethal",
+        "split",
+        "portal",
+        "rock",
+        "valheim",
+        "helldivers",
+        "pal"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "rows": [
+        "takes",
+        "cook",
+        "lethal",
+        "split",
+        "farm",
+        "portal",
+        "rock",
+        "valheim",
+        "pal",
+        "helldivers"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "rows": [
+        "takes",
+        "cook",
+        "split",
+        "lethal",
+        "farm",
+        "portal",
+        "valheim",
+        "rock",
+        "pal",
+        "peak"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "rows": [
+        "takes",
+        "lethal",
+        "cook",
+        "split",
+        "farm",
+        "portal",
+        "rock",
+        "valheim",
+        "pal",
+        "peak"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "rows": [
+        "takes",
+        "lethal",
+        "cook",
+        "split",
+        "farm",
+        "rock",
+        "valheim",
+        "portal",
+        "helldivers",
+        "peak",
+        "pal",
+        "bg3",
+        "repo"
+      ]
+    }
+  ],
+  "extras": {
+    "core": "구글 AI 개요",
+    "pico": "네이버 AI탭",
+    "repo": "Claude"
+  }
+}

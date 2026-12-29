@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title><meta name="description" content="@@desc@@">
+<meta property="og:type" content="website"><meta property="og:title" content="@@title@@"><meta property="og:description" content="@@desc@@">
+<meta property="og:image" content="@@root@@party-@@N@@.png"><meta property="og:url" content="@@root@@@@file@@"><link rel="canonical" href="@@root@@@@file@@">
+<meta name="theme-color" content="#fffdf7"><style>@@css@@</style></head>
+<body><main>
+<header><div class="logo"><svg viewBox="0 0 34 26" width="33" aria-hidden="true"><path d="M5 3h24v4h3v16h-8v-4H10v4H2V7h3Z" fill="#272523"/><path stroke="#fffded" stroke-width="3" d="M7 11h9M11.5 7v9m10-3h3m1-4h3"/></svg>나도 껴도 돼?</div><button class="thin" id="library">우리 게임</button></header>
+<div id="alert">@@alert@@</div>
+<div class="hero">
+<div class="play">
+<div class="flex"><span class="badge">PC 온라인 협동</span><button class="plain" id="load" hidden>저장한 모임 열기</button></div>
+<h1>한 명 더 와도<br>같이 할 수 있어?</h1>
+<div class="room"><div class="controls"><button id="less" aria-label="한 명 빼기">−</button><strong id="num">@@N@@명</strong><button id="plus" aria-label="한 명 추가">＋</button></div>
+<div id="avatars" aria-hidden="true"></div>
+<button id="join">“나도 껴도 돼?” 한 명 합류</button></div>
+<div class="flex under"><label><input type="checkbox" id="reserve"> 한 자리 미리 남기기</label><button class="plain" id="save">모임 저장</button></div>
+<button id="fastDemo" class="second" hidden>5인 예시 · 추가 구매 없이 두 방 짜기</button>
+<div class="msg" id="saved" role="status"></div>
+</div>
+<div class="right">
+<div class="flex"><span class="badge">한 방에서 전원 참여</span><a class="data" href="#history">근거 보기</a></div>
+<div id="change" aria-live="polite"><h2>@@N@@명이면 10개 중 @@count@@개</h2></div>
+<div id="meter" aria-hidden="true"></div>
+<div id="sub"></div><button class="bonus" id="bonus" hidden></button>
+<div class="ticket" id="decision"><div class="flex"><span id="label">같이 할 게임</span><span id="rank"></span></div>
+<h2 id="pick">@@first@@</h2><div id="note"></div><div id="how"></div>
+<button id="copy" class="primary">단톡방 초대 문구 복사</button><span class="msg" role="status" id="feedback"></span>
+<details id="preview"><summary>보낼 문구 보기</summary><textarea rows="4" readonly aria-label="초대 문구" id="text"></textarea></details>
+</div>
+<p class="meta"><a href="@@source@@" target="_blank" rel="noopener">출처 GenRank.com</a> · @@week@@ 주 · @@origin@@</p>
+</div></div>
+<section class="block" id="list"><div class="flex"><h2>오늘의 게임</h2><button id="edit" class="thin">보유 게임 체크</button></div>
+<p>@@week@@ 주 <a href="@@source@@" target="_blank" rel="noopener">친구와 할 PC 게임</a> 상위 10개. 각자 PC 한 대, 개조 모드와 별도 전용 서버는 제외해요.</p>
+<div class="tabs" id="tabs"><button id="can" aria-pressed="true">한 방 가능</button><button id="cannot" aria-pressed="false">정원 초과</button><button id="extra" aria-pressed="false">다른 후보</button></div>
+<div id="aside" hidden></div><div id="games">@@list@@</div><p id="rule" class="meta"></p>
+</section>
+<section class="block" id="split"><span class="badge">이미 게임을 샀다면</span><h2>둘로 나눠도, 빠지는 사람 없이.</h2>
+<p>한 방에 다 못 들어갈 때 쓸 수 있어요. 서로 다른 방에서 따로 플레이해요. 각 방에 최소 두 명씩 배정하고, 추가로 필요한 정식판 수가 가장 적은 조합을 찾아요.</p><div class="meta"><a href="@@source@@" target="_blank" rel="noopener">출처 GenRank.com</a> · @@week@@ 주 · 정원 확인 후보 기준</div>
+<div id="splitdata"></div><div id="splitout" aria-live="polite"></div>
+</section>
+<section class="block" id="history"><span class="badge">6주간의 기록</span><h2>네 명일 때 @@a@@개, 다섯 명일 때 @@b@@개.</h2>
+<p>최근 6주 중 @@stat@@주에 같은 결과가 나왔어요. <a href="@@source@@" target="_blank" rel="noopener">GenRank.com 한국 순위</a>에 각 게임의 기본 온라인 정원을 적용했어요.</p>
+<table><thead><tr><th>측정 주</th><th>4명</th><th>5명</th><th>다섯 명이 할 수 있는 게임</th></tr></thead><tbody>@@table@@</tbody></table>
+<p class="meta">@@week@@ 주까지의 주간 상위 10개 기준. 같은 게임이 여러 주에 걸쳐 등장해요. 인원을 지정하지 않은 질문이라 추천이 틀렸다는 뜻은 아니에요.</p>
+<details><summary>게임별 정원과 계산 기준</summary><p>이용권을 체크하지 않으면 순위대로 보여줘요. 체크를 마치면 보유하지 않은 친구가 적은 순서로, 동점이면 해당 주 순위대로 정렬해요. 친구 패스 지원작은 2명에 정식판 1개를 가정해요. 무료 패스 설치와 플랫폼 계정이 필요해요. 그 외에는 사람마다 정식판 1개를 기준으로 하며 구독, 화면 공유와 기기별 호환은 반영하지 않아요.</p>
+<p>발헤임은 GenRank의 <a href="https://www.genrank.com/ko-kr/e/%EB%B0%9C%EB%A0%88%EC%9D%B4%EB%A6%84">발레이름</a> 별칭을 확인했어요. 팰월드는 일반 협동 4명과 전용 서버 32명을 구별해요. 스타듀 밸리는 PC 1.6 이상에서 참여할 친구의 <a href="https://stardewvalleywiki.com/Multiplayer">오두막</a>을 준비하세요.</p><div id="sources"></div></details>
+</section>
+<nav id="bySize" aria-label="인원별 게임"><b>인원별 추천</b> <a href="2.html">2인</a><a href="3.html">3인</a><a href="index.html">4인</a><a href="5.html">5인</a><a href="6.html">6인</a><a href="7.html">7인</a><a href="8.html">8인</a><a href="9.html">9인</a><a href="10.html">10인</a></nav><footer>나도 껴도 돼?　·　<a href="@@source@@">출처 GenRank.com</a><p>@@week@@ 주 · @@origin@@. 순위는 AI 추천 기록이며 판매량이나 품질을 뜻하지 않아요. 저장한 인원과 게임은 이 브라우저에만 남아요.</p><button class="plain" id="clear">저장 기록 삭제</button></footer>
+<dialog id="editor" aria-labelledby="editTitle"><form method="dialog"><div class="flex"><h2 id="editTitle">누가 갖고 있어?</h2><button class="thin" value="cancel">닫기</button></div><p id="instruction"></p>
+<div id="members"></div><p class="meta">체크한 사람만 정식판을 보유한 것으로 계산해요. 모임 저장을 누를 때만 이 기기에 남아요.</p>
+<div id="matrix"></div><button class="primary" id="apply" value="apply">보유 목록 적용</button></form></dialog>
+</main><script>const DATA=@@data@@,START=@@N@@;
+@@script@@</script></body></html>

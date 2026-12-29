@@ -1,0 +1,159 @@
+{
+  "takes": {
+    "cap": 2,
+    "url": "https://www.ea.com/games/it-takes-two/it-takes-two/features/itt-friends-pass",
+    "label": "잇 테이크 투",
+    "full": true,
+    "aliases": [
+      "It Takes Two",
+      "잇 테이크 투"
+    ]
+  },
+  "lethal": {
+    "cap": 4,
+    "url": "https://store.steampowered.com/app/1966720/Lethal_Company",
+    "label": "리썰 컴퍼니",
+    "full": false,
+    "aliases": [
+      "Lethal Company",
+      "리썰 컴퍼니"
+    ]
+  },
+  "cook": {
+    "cap": 4,
+    "url": "https://www.team17.com/news/overcooked-2-faq",
+    "label": "오버쿡드 2",
+    "full": false,
+    "aliases": [
+      "Overcooked! 2",
+      "오버쿡드 2"
+    ]
+  },
+  "split": {
+    "cap": 2,
+    "url": "https://help.ea.com/en/articles/split-fiction/split-fiction/how-to-play/",
+    "label": "스플릿 픽션",
+    "full": true,
+    "aliases": [
+      "Split Fiction",
+      "스플릿 픽션"
+    ]
+  },
+  "farm": {
+    "cap": 8,
+    "url": "https://www.stardewvalley.net/stardew-valley-1-6-update-full-changelog/",
+    "label": "스타듀 밸리",
+    "full": false,
+    "aliases": [
+      "Stardew Valley",
+      "스타듀 밸리"
+    ]
+  },
+  "rock": {
+    "cap": 4,
+    "url": "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/",
+    "label": "딥 록 갤럭틱",
+    "full": false,
+    "aliases": [
+      "Deep Rock Galactic",
+      "Deep Rock Galactic (게임)",
+      "딥 록 갤럭틱"
+    ]
+  },
+  "valheim": {
+    "cap": 10,
+    "url": "https://www.valheimgame.com/support/valheim-1-0-faq/",
+    "label": "발헤임",
+    "full": false,
+    "aliases": [
+      "Valheim",
+      "발레이름",
+      "발하임",
+      "발헤임"
+    ]
+  },
+  "portal": {
+    "cap": 2,
+    "url": "https://store.steampowered.com/app/620/Portal_2/",
+    "label": "포털 2",
+    "full": false,
+    "aliases": [
+      "Portal 2",
+      "포털 2"
+    ]
+  },
+  "helldivers": {
+    "cap": 4,
+    "url": "https://www.playstation.com/en-us/support/games/helldivers-2-support/",
+    "label": "헬다이버즈 2",
+    "full": false,
+    "aliases": [
+      "Helldivers 2",
+      "헬다이버즈 2",
+      "헬다이버스 2",
+      "헬다이버즈 2"
+    ]
+  },
+  "peak": {
+    "cap": 4,
+    "url": "https://steamcommunity.com/app/3527290/discussions/0/600790523214888460/",
+    "label": "PEAK",
+    "full": false,
+    "aliases": [
+      "PEAK",
+      "PEAK (게임)",
+      "PEAK (협동 등반 게임)"
+    ]
+  },
+  "pal": {
+    "cap": 4,
+    "url": "https://store.steampowered.com/app/1623730/Palworld",
+    "label": "팰월드",
+    "full": false,
+    "aliases": [
+      "Palworld",
+      "팔월드",
+      "팰월드"
+    ]
+  },
+  "bg3": {
+    "cap": 4,
+    "url": "https://baldursgate3.game/about",
+    "label": "발더스 게이트 3",
+    "full": false,
+    "aliases": [
+      "Baldur's Gate 3",
+      "Baldur’s Gate 3",
+      "발더스 게이트 3"
+    ]
+  },
+  "repo": {
+    "cap": 6,
+    "url": "https://store.steampowered.com/app/3241660/R_E_P_O_/",
+    "label": "R.E.P.O.",
+    "full": false,
+    "aliases": [
+      "R.E.P.O."
+    ]
+  },
+  "core": {
+    "cap": 8,
+    "url": "https://store.steampowered.com/app/1621690/Core_Keeper/",
+    "label": "코어 키퍼",
+    "full": false,
+    "aliases": [
+      "코어 키퍼",
+      "Core Keeper"
+    ]
+  },
+  "pico": {
+    "cap": 8,
+    "url": "https://store.steampowered.com/app/2644470/PICO_PARK_2/",
+    "label": "피코 파크 2",
+    "full": false,
+    "aliases": [
+      "피코 파크 2",
+      "PICO PARK 2"
+    ]
+  }
+}

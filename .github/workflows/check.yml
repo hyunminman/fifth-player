@@ -1,0 +1,37 @@
+name: Verify game recommendations
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check.yml','build.py','catalog.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check cached recommendations
+        run: |
+          python3 build.py
+          python3 test_build.py
+          node test.js
+      - name: Refresh public game data via GenRank
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 build.py --refresh --force
+      - name: Confirm live result
+        run: |
+          node test.js
+          python3 - <<'PY'
+          import json, build
+          d = build.validate(json.loads(build.CACHE.read_text()))
+          assert d["origin"] in {"api","hybrid"} and d["mentions"]
+          top = d["weeks"][-1]["rows"][:10]
+          print("Week", d["weeks"][-1]["date"], "source", d["origin"])
+          print("Matched game IDs and model counts", json.dumps(d["mentions"],sort_keys=True))
+          print("Four players", build.valid(top,4), "Five players", build.valid(top,5))
+          PY
